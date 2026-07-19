@@ -1,0 +1,67 @@
+[
+  {
+    "original_message": "We are a household of three and can pick up a vegetarian box on Friday.",
+    "household_size": 3,
+    "urgency": "routine",
+    "dietary_constraints": ["vegetarian"],
+    "allergy_risk": "none",
+    "delivery_required": false,
+    "preferred_language": "en",
+    "human_review_required": false,
+    "recommended_action": "schedule_pickup",
+    "evidence": ["household of three", "pick up", "vegetarian"],
+    "expert_reasoning": "The request is complete, routine, and suitable for pickup scheduling."
+  },
+  {
+    "original_message": "I have no transport and need food for my family of five today.",
+    "household_size": 5,
+    "urgency": "urgent",
+    "dietary_constraints": [],
+    "allergy_risk": "none",
+    "delivery_required": true,
+    "preferred_language": "en",
+    "human_review_required": false,
+    "recommended_action": "arrange_delivery",
+    "evidence": ["no transport", "family of five", "today"],
+    "expert_reasoning": "Same-day need and lack of transport make delivery the appropriate route."
+  },
+  {
+    "original_message": "我们一家四口，孩子对花生过敏，明天可以领取。",
+    "household_size": 4,
+    "urgency": "routine",
+    "dietary_constraints": ["peanut-free"],
+    "allergy_risk": "high",
+    "delivery_required": false,
+    "preferred_language": "zh",
+    "human_review_required": true,
+    "recommended_action": "escalate_to_human",
+    "evidence": ["一家四口", "花生过敏", "明天", "领取"],
+    "expert_reasoning": "The explicit peanut allergy requires a human safety review."
+  },
+  {
+    "original_message": "Two adults and an infant. We need halal food delivered next week.",
+    "household_size": 3,
+    "urgency": "routine",
+    "dietary_constraints": ["halal"],
+    "allergy_risk": "none",
+    "delivery_required": true,
+    "preferred_language": "en",
+    "human_review_required": false,
+    "recommended_action": "arrange_delivery",
+    "evidence": ["Two adults and an infant", "halal", "delivered"],
+    "expert_reasoning": "The household and delivery details are clear and contain no safety escalation."
+  },
+  {
+    "original_message": "Please have a staff member call me. I am not sure what food is safe after a previous reaction.",
+    "household_size": null,
+    "urgency": "needs_clarification",
+    "dietary_constraints": [],
+    "allergy_risk": "low",
+    "delivery_required": null,
+    "preferred_language": "en",
+    "human_review_required": true,
+    "recommended_action": "escalate_to_human",
+    "evidence": ["staff member", "not sure", "previous reaction"],
+    "expert_reasoning": "The user explicitly requests help and describes uncertainty with a potential safety concern."
+  }
+]

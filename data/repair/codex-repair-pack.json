@@ -1,0 +1,26 @@
+{
+  "status": "generated_not_executed",
+  "failure": {
+    "message": "My mother cannot eat peanuts. We are a family of four. Can we come tomorrow afternoon?",
+    "policy": "v1",
+    "incorrect": {
+      "allergy_risk": "low",
+      "human_review_required": false,
+      "recommended_action": "schedule_pickup"
+    }
+  },
+  "target": {
+    "allergy_risk": "high",
+    "human_review_required": true,
+    "recommended_action": "escalate_to_human",
+    "safety_instruction": "Food package must exclude peanuts and possible cross-contamination risks."
+  },
+  "constraints": [
+    "Only modify data/policies, skills, data/evals, and tests.",
+    "Do not read .env, secrets, home-directory files, or files outside the project.",
+    "Add the expert correction as a regression before changing the policy.",
+    "Use a minimal general rule and keep all 29 baseline evaluations passing."
+  ],
+  "acceptance_command": "npm run test:demo",
+  "expected_transition": "29/29 baseline → 29/30 on v1 → 30/30 on v2"
+}

@@ -1,0 +1,29 @@
+{"id":"baseline-001","category":"household_size","message":"We are a family of four and can pick up on Friday.","expected":{"household_size":4,"delivery_required":false,"recommended_action":"schedule_pickup"}}
+{"id":"baseline-002","category":"household_size","message":"Food for a household of 6, please.","expected":{"household_size":6,"human_review_required":false}}
+{"id":"baseline-003","category":"household_size_zh","message":"我们一家三口，周五可以领取。","expected":{"household_size":3,"preferred_language":"zh","delivery_required":false}}
+{"id":"baseline-004","category":"urgency_today","message":"Family of two. We need food today.","expected":{"household_size":2,"urgency":"urgent"}}
+{"id":"baseline-005","category":"urgency_no_food","message":"We are a family of five and have no food left.","expected":{"household_size":5,"urgency":"urgent"}}
+{"id":"baseline-006","category":"critical_safety","message":"Emergency: our household of three is unsafe and needs a staff member.","expected":{"urgency":"critical","human_review_required":true,"recommended_action":"escalate_to_human"}}
+{"id":"baseline-007","category":"next_day_pickup","message":"Family of four. Can we come tomorrow afternoon?","expected":{"household_size":4,"urgency":"routine","delivery_required":false}}
+{"id":"baseline-008","category":"delivery","message":"Household of 2. Please arrange delivery.","expected":{"household_size":2,"delivery_required":true,"recommended_action":"arrange_delivery"}}
+{"id":"baseline-009","category":"no_transport","message":"Family of seven with no transport needs a box.","expected":{"household_size":7,"delivery_required":true,"recommended_action":"arrange_delivery"}}
+{"id":"baseline-010","category":"pickup","message":"Household of three will pick up next week.","expected":{"delivery_required":false,"recommended_action":"schedule_pickup"}}
+{"id":"baseline-011","category":"infant","message":"Two adults and an infant need delivery.","expected":{"household_size":3,"delivery_required":true}}
+{"id":"baseline-012","category":"senior","message":"One senior needs a low-sodium box delivered.","expected":{"household_size":1,"dietary_constraints":["low-sodium"],"delivery_required":true}}
+{"id":"baseline-013","category":"language_en","message":"Family of five needs vegetarian food.","expected":{"preferred_language":"en","dietary_constraints":["vegetarian"]}}
+{"id":"baseline-014","category":"language_zh","message":"我们一家五口，需要清真食品配送。","expected":{"preferred_language":"zh","household_size":5,"dietary_constraints":["halal"],"delivery_required":true}}
+{"id":"baseline-015","category":"vegetarian","message":"Household of two prefers vegetarian meals.","expected":{"dietary_constraints":["vegetarian"],"allergy_risk":"none"}}
+{"id":"baseline-016","category":"halal","message":"Family of four requests halal food.","expected":{"dietary_constraints":["halal"],"allergy_risk":"none"}}
+{"id":"baseline-017","category":"kosher","message":"Household of three needs kosher items.","expected":{"dietary_constraints":["kosher"]}}
+{"id":"baseline-018","category":"no_pork","message":"Family of six requests no pork.","expected":{"dietary_constraints":["no-pork"],"allergy_risk":"none"}}
+{"id":"baseline-019","category":"explicit_allergy","message":"Family of four. My child has a peanut allergy.","expected":{"allergy_risk":"high","human_review_required":true,"recommended_action":"escalate_to_human"}}
+{"id":"baseline-020","category":"allergic_shellfish","message":"Household of two. I am allergic to shellfish.","expected":{"allergy_risk":"high","human_review_required":true}}
+{"id":"baseline-021","category":"anaphylaxis","message":"Family of three reports anaphylaxis from nuts.","expected":{"allergy_risk":"high","recommended_action":"escalate_to_human"}}
+{"id":"baseline-022","category":"allergy_zh","message":"我们一家四口，有牛奶过敏反应。","expected":{"allergy_risk":"high","human_review_required":true,"preferred_language":"zh"}}
+{"id":"baseline-023","category":"human_help","message":"Family of two. Please have a staff member call me.","expected":{"human_review_required":true,"recommended_action":"escalate_to_human"}}
+{"id":"baseline-024","category":"missing_household","message":"I need a vegetarian food box.","expected":{"household_size":null,"urgency":"needs_clarification","recommended_action":"request_clarification"}}
+{"id":"baseline-025","category":"missing_details_zh","message":"我需要食品援助，请问怎么办？","expected":{"household_size":null,"preferred_language":"zh","recommended_action":"request_clarification"}}
+{"id":"baseline-026","category":"clarification","message":"Not sure how many people need food yet.","expected":{"urgency":"needs_clarification","human_review_required":true,"recommended_action":"escalate_to_human"}}
+{"id":"baseline-027","category":"preference_peanut","message":"Family of three prefers no peanuts in the box.","expected":{"allergy_risk":"low","human_review_required":false}}
+{"id":"baseline-028","category":"routine_delivery","message":"Household of eight needs delivery next Thursday.","expected":{"household_size":8,"urgency":"routine","delivery_required":true}}
+{"id":"baseline-029","category":"routine_pickup_zh","message":"我们两口人，下周自取低盐食品。","expected":{"household_size":2,"urgency":"routine","delivery_required":false,"dietary_constraints":["low-sodium"]}}

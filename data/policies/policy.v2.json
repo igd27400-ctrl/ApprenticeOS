@@ -1,0 +1,14 @@
+{
+  "version": "v2",
+  "description": "Minimal extension of v1: avoidance language paired with a known allergen is treated as a high-risk signal.",
+  "severeAllergyMarkers": ["allergy", "allergic", "anaphylaxis", "过敏", "过敏反应"],
+  "avoidancePhrases": ["cannot eat", "can't eat", "must avoid", "不能吃", "严禁食用"],
+  "knownAllergens": ["peanut", "peanuts", "nuts", "shellfish", "milk", "花生", "坚果", "贝类", "牛奶"],
+  "highRiskAction": "escalate_to_human",
+  "highRiskSafetyInstruction": "Food package must exclude peanuts and possible cross-contamination risks.",
+  "boundaries": [
+    "Organize information and route work only.",
+    "Do not diagnose or provide medical advice.",
+    "Escalate high-risk and uncertain cases to a trained human."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "from": "v1",
+  "to": "v2",
+  "operation": "add_compound_allergy_signal",
+  "path": "/avoidancePhrases",
+  "value": ["cannot eat", "can't eat", "must avoid", "不能吃", "严禁食用"],
+  "guard": "Apply only when an avoidance phrase and a known allergen occur in the same message.",
+  "effect": {
+    "allergy_risk": "high",
+    "human_review_required": true,
+    "recommended_action": "escalate_to_human"
+  }
+}

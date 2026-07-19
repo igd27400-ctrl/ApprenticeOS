@@ -1,0 +1,46 @@
+{
+  "name": "apprenticeos",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:demo": "vitest run tests/integration/demo-flow.test.ts",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "evals": "tsx scripts/run-evals.ts",
+    "pack": "tsx scripts/build-agent-pack.ts",
+    "reset:demo": "tsx scripts/reset-demo.ts",
+    "codex:repair": "tsx scripts/codex-repair.ts"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "next": "^16.2.10",
+    "openai": "^6.39.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@eslint/eslintrc": "^3.3.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.3",
+    "@types/react-dom": "^19.0.2",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^16.2.10",
+    "tsx": "^4.19.2",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  },
+  "overrides": {
+    "postcss": "8.5.19"
+  }
+}
