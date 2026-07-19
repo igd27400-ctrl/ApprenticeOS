@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:09,000
+AI agents can accept a correction in one conversation and repeat the same mistake later.
+Expert feedback needs durable evidence.
+
+2
+00:00:09,000 --> 00:00:16,000
+ApprenticeOS turns each expert correction into a permanent evaluation
+that can block an unsafe release.
+
+3
+00:00:16,000 --> 00:00:21,000
+This demo begins with policy v1,
+passing all twenty-nine baseline evaluations.
+
+4
+00:00:21,000 --> 00:00:31,000
+We test a new request: “My mother cannot eat peanuts.”
+The agent treats it as a preference and skips human review.
+
+5
+00:00:31,000 --> 00:00:38,000
+A food-aid expert corrects the structured result to high allergy risk,
+mandatory human review, and escalation.
+
+6
+00:00:38,000 --> 00:00:47,000
+Before any repair, that correction becomes permanent regression test thirty.
+Policy v1 now honestly scores twenty-nine out of thirty.
+
+7
+00:00:47,000 --> 00:00:54,000
+ApprenticeOS applies one narrow policy change:
+avoidance language plus a known allergen creates policy v2.
+
+8
+00:00:54,000 --> 00:01:04,000
+The full suite reaches thirty out of thirty. But deployment remains blocked.
+Verification is still pending, and the gate stays closed.
+
+9
+00:01:04,000 --> 00:01:13,000
+Verify Learning reruns the original peanut case.
+Now the result is high risk, requires human review, and routes to a person.
+
+10
+00:01:13,000 --> 00:01:20,000
+Only then does the gate open. ApprenticeOS generates
+a downloadable Agent Pack from the validated artifacts.
+
+11
+00:01:20,000 --> 00:01:25,000
+The pack includes policy, evaluations,
+deployment metadata, and repair evidence.
+
+12
+00:01:25,000 --> 00:01:42,000
+GPT-5.6 Sol, through Codex, helped design ApprenticeOS and build the Next.js app,
+evaluation engine, versioned policies, tests, and packaging workflow.
+Codex also ran TypeScript, ESLint, tests, and production builds,
+then fixed issues found in human acceptance testing.
+
+13
+00:01:42,000 --> 00:01:58,000
+Human reviewers chose the safety behavior, product scope, visual direction,
+and release criteria. The public demo uses no API key and makes no claim
+of live model repair. Open the demo on Vercel and inspect GitHub.

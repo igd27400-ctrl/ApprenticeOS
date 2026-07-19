@@ -1,78 +1,147 @@
-# Project title
+# ApprenticeOS
+
+## Project name
 
 ApprenticeOS
 
 ## One-line pitch
 
-Show an agent once, correct it once, and turn that correction into a permanent
-evaluation that blocks deployment until the workflow is safe again.
+Turn expert corrections into permanent evaluations for safer, test-gated AI
+agent releases.
+
+## Track
+
+Developer Tools
 
 ## Inspiration
 
-AI agents can appear to learn inside a conversation while repeating the same
-failure later. Expert feedback is valuable, but it often stays as transient text
-instead of becoming part of the system’s release criteria. We wanted correction
-to create durable engineering evidence, not just a better next reply.
+Agents can acknowledge a correction in one conversation and repeat the same
+failure later. Expert feedback is valuable, but it often remains transient text
+instead of becoming part of the release criteria. We wanted a correction to
+create durable engineering evidence: an executable evaluation that can block
+every unsafe future release.
 
 ## What it does
 
-ApprenticeOS demonstrates one high-quality vertical: a fictional Food Aid
-Coordinator. Policy v1 passes 29 baseline evaluations but misreads “cannot eat
-peanuts” as an ordinary preference. A coordinator corrects the decision once.
-That correction becomes regression #30, making the true score 29/30. The system
-then applies a minimal, guarded policy repair, reruns all 30 cases, verifies the
-original request, and only then unlocks a downloadable Agent Pack.
+ApprenticeOS demonstrates one focused vertical, a fictional Food Aid Coordinator.
+Policy v1 passes 29 baseline evaluations but incorrectly treats “cannot eat
+peanuts” as a normal preference. A human corrects the structured result to high
+allergy risk with mandatory human review.
+
+The correction becomes regression test 30 before any repair is allowed. Policy
+v1 then scores 29/30. A minimal compound-signal rule creates policy v2 and the
+complete suite reaches 30/30. The deployment gate remains closed until the
+original request is explicitly re-evaluated and produces the correct high-risk
+escalation. Only then can ApprenticeOS generate an inspectable Agent Pack.
 
 ## How we built it
 
-We used Next.js, TypeScript, Tailwind CSS, Zod, Vitest, JSZip, and the OpenAI Node
-SDK. Versioned JSON policies feed a deterministic classifier and evaluation
-runner. Corrections become executable eval records. A server-side state machine
-controls the demo and a second independent gate protects ZIP generation.
+The application uses Next.js App Router, React, TypeScript, Zod, Vitest, JSZip,
+and versioned JSON data. A deterministic classifier reads the active policy. One
+evaluation runner computes all visible scores. A server-side state machine
+enforces Teach → Test → Correct → Repair → Verify → Deploy, while the Agent Pack
+endpoint independently repeats the deployment gate.
 
-## How GPT-5.6 was used
-
-When the operator configures `OPENAI_MODEL` to an available GPT-5.6 model, the
-server-only Responses API produces structured food-aid analysis. Zod validates
-the output, while local policy checks remain authoritative for safety fields and
-release decisions. The model name is deployment configuration rather than a
-hardcoded assumption.
+The downloadable pack includes the validated policy, skill, API contract,
+deployment metadata, baseline evaluations, permanent regression, evaluation
+summary, README, and changelog.
 
 ## How Codex was used
 
-Codex was used as the engineering environment to design and implement the
-evaluation contracts, deterministic engine, repair loop, interactive interface,
-tests, and submission material. The project also includes a constrained
-`apprentice-repair` skill and Repair Goal that limit a local repair to policy,
-skill, eval, and test surfaces. If Codex CLI execution is unavailable, the app
-truthfully generates a complete Repair Pack instead of pretending it ran.
+Codex was the engineering environment used to create the Next.js project,
+evaluation contracts, deterministic engine, policy versions, repair workflow,
+interactive demo, test suites, and Agent Pack builder. It repeatedly ran and
+fixed TypeScript, ESLint, unit tests, integration tests, and production builds.
+
+Human acceptance testing found two important issues: the gate opened after
+Repair instead of after Verify, and policy explanation text did not follow the
+current state. Codex implemented the human-requested fixes, enforced the gate
+again at the server endpoint, and added automated regression coverage. Codex
+also performed WCAG contrast checks and targeted accessibility fixes, then
+assisted with GitHub publication and Vercel deployment.
+
+The repository includes constrained Codex repair materials, but the public web
+demo does not claim that Codex edits code or performs a live repair.
+
+## How GPT-5.6 was used
+
+GPT-5.6 Sol, through Codex, participated in product architecture design and the
+engineering work described above. It helped reason about evaluation permanence,
+state-machine invariants, server-side deployment enforcement, testing strategy,
+documentation, and submission preparation.
+
+GPT-5.6 is not claimed as the public demo's runtime model. The current deployment
+uses Deterministic Demo Mode and needs no API key. It does not imply that GPT-5.6
+is analyzing the peanut request or changing code in real time.
+
+## Human decisions and validation
+
+Humans selected the Food Aid Coordinator vertical, defined the peanut safety
+case, approved the expected high-risk escalation, and required correction
+persistence before repair plus explicit verification before deployment. Humans
+also chose the product's restrained green design, reviewed mobile and desktop
+usability, performed acceptance testing, identified the premature gate and stale
+copy defects, and decided which AI-assistance claims were accurate enough for
+public release.
 
 ## Challenges
 
-The hardest part was making a polished demo without faking its key moments. The
-29/29, 29/30, and 30/30 states all had to emerge from one evaluation engine. The
-correction had to create a real regression, the repair had to be minimal, the ZIP
-had to contain actual artifacts, and the same experience had to work without an
-API key.
+The main challenge was creating a short, polished demonstration without faking
+its critical states. The 29/29, 29/30, and 30/30 numbers had to come from one
+evaluation runner. The correction had to exist before the repair. A green suite
+could not open the gate until the exact original failure was verified. The same
+experience also had to run without paid APIs or private credentials.
 
 ## Accomplishments
 
-- A reproducible, fully offline learning loop.
-- A serious, explainable policy failure rather than a random demo error.
-- A permanent correction record with provenance.
-- A minimal policy diff that preserves all baseline behavior.
-- An independent deployment gate and inspectable Agent Pack.
-- Server-only, structured OpenAI integration with safe fallback.
-- Unit and complete-flow integration coverage.
+- A reproducible expert-correction loop that works without an API key
+- A permanent regression created before repair
+- Real 29/29, 29/30, and 30/30 evaluation transitions
+- A minimal versioned policy change that preserves earlier behavior
+- Frontend and server-side deployment gates
+- Explicit verification of the originally reported failure
+- A downloadable, inspectable Agent Pack
+- Unit, integration, lint, type, build, and accessibility validation
 
 ## What we learned
 
-Agent reliability improves when feedback becomes a release artifact. The useful
-unit of learning is not “the model acknowledged a correction”; it is “the system
-can rerun that correction forever and refuse unsafe releases.”
+The useful unit of agent learning is not “the model acknowledged a correction.”
+It is “the system can rerun that correction forever and refuse unsafe releases.”
+Evaluation memory, explicit verification, and deployable evidence make expert
+feedback operational.
 
-## What’s next
+## What's next
 
-We would add signed evaluation provenance, adversarial multilingual eval
-generation, durable team review workflows, and repair attestations that travel
-with each deployed Agent Pack.
+We would add durable per-user evaluation ledgers, signed reviewer approvals,
+adversarial multilingual evaluation generation, repair provenance attestations,
+and production-grade isolation for concurrent teams.
+
+## Demo URL
+
+https://apprenticeos.vercel.app
+
+## GitHub URL
+
+https://github.com/igd27400-ctrl/ApprenticeOS
+
+## Testing instructions
+
+1. Open `https://apprenticeos.vercel.app/demo`.
+2. Confirm policy v1 starts at 29/29.
+3. Test the peanut request and inspect the incorrect low-risk result.
+4. Save the correction and confirm regression 30 makes the score 29/30.
+5. Generate the repair and confirm policy v2 reaches 30/30 while the gate remains closed.
+6. Verify learning and confirm high risk, human review, escalation, and an open gate.
+7. Generate the Agent Pack and confirm the Deploy step completes.
+8. Reset the demo and confirm the initial state returns.
+
+No rebuild, account, API key, or paid service is required.
+
+## Safety and limitations
+
+All people and requests shown are fictional. ApprenticeOS does not diagnose
+allergies or replace trained staff; high-risk and uncertain cases are routed to
+human review. The deterministic parser covers the demonstrated food-aid domain,
+not arbitrary language. Demo state is in-memory, can reset on a serverless cold
+start, and is not durable multi-user storage. The public site does not demonstrate
+online model inference or public live Codex execution.
